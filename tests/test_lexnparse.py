@@ -95,6 +95,13 @@ class TestLexer:
             assert tmpl.render() == char
         assert env.from_string('{{ "\N{HOT SPRINGS}" }}').render() == "\u2668"
 
+    def test_unknown_escape_does_not_warn(self, env):
+        import warnings
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", DeprecationWarning)
+            assert env.from_string('{{ "\\d" }}').render() == "\\d"
+
     def test_bytefallback(self, env):
         from pprint import pformat
 
